@@ -1,6 +1,6 @@
 # GreyHack Input Theme Fix
 
-Client-side BepInEx 5 plugin for Grey Hack that styles `TMP_InputField` textboxes and textareas using the active theme's dropdown colors (`dropdown_background`, `dropdown_highlight`, `dropdown_text`).
+Client-side BepInEx 5 plugin for Grey Hack that styles `TMP_InputField` textboxes and textareas using the active theme's dropdown colors (`dropdown_foreground`, `dropdown_text`, `dropdown_highlight` for text selection).
 
 ## Excluded
 

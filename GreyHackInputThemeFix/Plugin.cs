@@ -12,7 +12,7 @@ namespace GreyHackInputThemeFix
     {
         public const string Guid = "greyhack.inputthemefix";
         public const string Name = "Input Theme Fix";
-        public const string Version = "1.0.0";
+        public const string Version = "1.0.1";
 
         internal static Plugin Instance;
 
@@ -75,22 +75,24 @@ namespace GreyHackInputThemeFix
 
         private static void ApplyTheme(TMP_InputField input, UI_Theme theme)
         {
-            Color bg = theme.dropdown_background;
-            Color hi = theme.dropdown_highlight;
+            // dropdown_foreground is the closed dropdown box; dropdown_background is the darker popup list
+            Color fg = theme.dropdown_foreground;
             Color txt = theme.dropdown_text;
+            Color hover = ShiftToward(fg, txt, 0.06f);
+            Color focused = ShiftToward(fg, txt, 0.10f);
 
             if (input.transition == Selectable.Transition.None)
             {
-                if (input.image != null) input.image.color = bg;
+                if (input.image != null) input.image.color = fg;
             }
             else
             {
                 var cb = input.colors;
-                cb.normalColor = bg;
-                cb.highlightedColor = hi;
-                cb.pressedColor = hi;
-                cb.selectedColor = hi;
-                cb.disabledColor = new Color(bg.r, bg.g, bg.b, bg.a * 0.55f);
+                cb.normalColor = fg;
+                cb.highlightedColor = hover;
+                cb.pressedColor = focused;
+                cb.selectedColor = focused;
+                cb.disabledColor = new Color(fg.r, fg.g, fg.b, fg.a * 0.5f);
                 input.colors = cb;
             }
 
@@ -98,13 +100,20 @@ namespace GreyHackInputThemeFix
                 input.textComponent.color = txt;
 
             if (input.placeholder != null)
-                input.placeholder.color = new Color(txt.r, txt.g, txt.b, 0.5f);
+                input.placeholder.color = new Color(txt.r, txt.g, txt.b, 0.45f);
 
             input.customCaretColor = true;
             input.caretColor = txt;
 
-            Color sel = theme.buttonsHighlight;
+            Color sel = theme.dropdown_highlight;
             input.selectionColor = new Color(sel.r, sel.g, sel.b, 0.35f);
+        }
+
+        private static Color ShiftToward(Color from, Color toward, float amount)
+        {
+            Color c = Color.Lerp(from, toward, amount);
+            c.a = from.a;
+            return c;
         }
     }
 }
